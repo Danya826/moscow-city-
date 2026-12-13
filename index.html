@@ -30,7 +30,7 @@ canvas#c{filter:contrast(1.06) saturate(1.1) sepia(.1)}
 #menu button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
 #menu #st{min-height:20px;font-weight:700;text-shadow:0 1px 3px #000}
 #menu.sp{align-items:center;justify-content:center}
-#menu.sp .card{width:min(340px,90vw);height:auto;align-items:stretch;padding:26px 22px;background:rgba(8,10,18,.7);border:1px solid rgba(255,212,0,.35);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6);gap:12px}
+#menu.sp .card{width:min(560px,94vw);height:auto;align-items:stretch;padding:26px 22px;background:rgba(8,10,18,.7);border:1px solid rgba(255,212,0,.35);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6);gap:12px}
 #menu.sp h1,#menu.sp .sub{text-align:center}
 @media (max-height:420px){#menu h1{font-size:28px}#menu .mf{margin-top:6px;padding:10px;gap:8px}#menu input{padding:10px 12px}#play{padding:12px 36px;font-size:18px}}
 </style>
@@ -58,7 +58,7 @@ h1{margin:0;font-size:30px;letter-spacing:3px;color:var(--ac);text-align:center}
 input{padding:12px;border-radius:10px;border:1px solid #556;background:#0b0f16;color:var(--fg);font-size:16px;user-select:text;-webkit-user-select:text}
 button{padding:13px;border:0;border-radius:10px;background:var(--ac);color:#111;font-weight:700;font-size:16px}
 button.alt{background:#2a3342;color:var(--fg)}
-#spwn{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:12px}#spwn .sub{width:100%;flex:0 0 100%}#spwn button.sq{width:calc(50% - 6px);aspect-ratio:1/1;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.2;font-size:15px}#spwn button.sq b{font-size:44px;line-height:1}#spwn button.sq small{font-size:12px;font-weight:500;opacity:.8}
+#spwn{flex-direction:column;gap:12px}#spwn .sub{width:100%}#spRow{display:flex;gap:12px;width:100%}#spwn button.sq{flex:1 1 0;min-width:0;min-height:clamp(96px,28vh,150px);padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.2;font-size:15px;opacity:.75}#spwn button.sq.sel{opacity:1;transform:scale(1.03);box-shadow:0 0 0 3px #fff,0 0 18px rgba(255,212,0,.8),0 4px 0 #000}#spwn button.sq b{font-size:44px;line-height:1}#spwn button.sq small{font-size:12px;font-weight:500;opacity:.8}#spGo{width:100%;padding:16px;font-size:22px}
 #st{min-height:18px;text-align:center;color:#ff8a8a}
 #hud{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);pointer-events:none;text-shadow:0 1px 3px #000}
 .bar{width:130px;height:10px;background:#0008;border-radius:5px;margin:4px 0;overflow:hidden}
@@ -178,7 +178,7 @@ body.ph #bfire,body.ph #brel,body.ph #baim,body.ph #bhol{pointer-events:none}
 <div class="m-act"><button id="back" class="alt" type="button">Назад</button><button id="login" type="button">Войти</button><button id="reg" type="button">Создать аккаунт</button></div>
 </div>
 <div id="st"></div>
-<div id="spwn" hidden><p class="sub" id="spt">Где появиться?</p><button id="spS">🚉 Вокзал</button><button id="spH" class="alt">🏠 Дом</button></div></div></div>
+<div id="spwn" hidden><p class="sub" id="spt">Где появиться?</p><div id="spRow"><button id="spS" type="button">🚉 Вокзал</button><button id="spH" type="button" class="alt">🏠 Дом</button></div><button id="spGo" type="button">ВОЙТИ</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* GTA SA стиль: low-poly + пиксельные текстуры (без изменения кода игры) */
@@ -301,9 +301,12 @@ function chooseSpawn(name){
  $('m1').hidden=true;$('m2').hidden=true;$('st').style.display='none';
  $('spwn').hidden=false;$('spwn').style.display='flex';$('menu').classList.add('sp');
  $('spt').textContent='Где появиться, '+name+'?';
- $('spS').className='sq';$('spH').className='sq alt';$('spS').innerHTML='<b>🚉</b>Вокзал';$('spH').innerHTML='<b>🏠</b>Дом<small>'+hn+'</small>';
- $('spS').onclick=()=>{spawnSel='station';boot(name,'station')};
- $('spH').onclick=()=>{spawnSel='home';boot(name,'home')}}
+ $('spS').innerHTML='<b>🚉</b>Вокзал';$('spH').innerHTML='<b>🏠</b>Дом<small>'+hn+'</small>';
+ const pick=w=>{spawnSel=w;$('spS').className='sq'+(w==='station'?' sel':' alt');$('spH').className='sq'+(w==='home'?' sel':' alt')};
+ pick('station');
+ $('spS').onclick=()=>pick('station');
+ $('spH').onclick=()=>pick('home');
+ $('spGo').onclick=()=>boot(name,spawnSel)}
 function save(){if(!key)return;const a=acc.get();if(a[key]){Object.assign(a[key],{money,inv},getState?getState():{});acc.set(a)}}
 
 function boot(name,spawnPick){
