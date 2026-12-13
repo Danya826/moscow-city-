@@ -2,19 +2,45 @@
 <style>#my-simple-splash{position:fixed;inset:0;background:#0a0618;z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
 #my-simple-splash img{display:block;width:100%;max-width:1920px;height:auto;max-height:100%;object-fit:contain}
 #my-simple-splash.hide{opacity:0;pointer-events:none}
-#spl-bar{position:absolute;left:5%;right:5%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 16px));display:flex;align-items:center;gap:14px;font:700 15px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#ffd400;letter-spacing:1px;text-shadow:0 1px 3px #000}
-#spl-bar .spl-t{white-space:nowrap}
-#spl-bar .spl-p{min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
-#spl-bar .spl-track{flex:1;height:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden}
-#spl-bar .spl-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff8a00,#ffd400);border-radius:6px}
-canvas#c{filter:contrast(1.06) saturate(1.1) sepia(.1)}</style>
+#spl-bar{position:absolute;left:5%;right:5%;bottom:max(28px,calc(env(safe-area-inset-bottom) + 20px));display:grid;grid-template-columns:1fr auto;grid-template-areas:"t t" "b p";align-items:center;column-gap:14px;row-gap:9px;font:600 13px/1 Georgia,'Times New Roman',serif;color:#e6c27a;letter-spacing:3px;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
+#spl-bar .spl-t{grid-area:t;text-transform:uppercase;font-size:12px}
+#spl-bar .spl-p{grid-area:p;min-width:3.6em;text-align:right;letter-spacing:1px;font-variant-numeric:tabular-nums}
+#spl-bar .spl-track{grid-area:b;height:5px;background:rgba(40,40,44,.55);border:1px solid rgba(255,255,255,.28);border-radius:5px;overflow:hidden}
+#spl-bar .spl-track i{position:relative;display:block;width:0;height:100%;border-radius:5px;background:linear-gradient(90deg,#b8742a 0%,#e0a84e 55%,#f1d08a 100%);box-shadow:0 0 6px rgba(224,168,78,.45);transition:width .12s linear}
+canvas#c{filter:contrast(1.06) saturate(1.1) sepia(.1)}
+/* меню входа в стиле GTA San Andreas */
+#menu{background:radial-gradient(ellipse at 18% 20%,rgba(255,140,40,.2) 0,transparent 55%),linear-gradient(180deg,rgba(6,8,22,.78),rgba(22,8,32,.88) 65%,rgba(48,18,10,.9)),url('splash.jpg') center/cover no-repeat,#0a0618;align-items:stretch;justify-content:stretch}
+#menu .card{width:100%;height:100%;max-width:none;padding:max(14px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));gap:6px;flex-direction:column;align-items:flex-start;background:none;border:0;box-shadow:none;border-radius:0}
+#menu h1{font:900 clamp(30px,6vw,44px)/1 Impact,'Arial Black',sans-serif;letter-spacing:4px;color:#ffd400;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000,0 0 18px rgba(255,170,0,.45);text-transform:uppercase;margin:0;text-align:left}
+#menu .sub{color:#fff;opacity:.75;letter-spacing:1px;text-align:left;margin:0}
+#m1,#m2{flex:1;width:100%;display:flex;flex-direction:column;min-height:0}
+#menu .mf{width:min(340px,100%);margin-top:10px;padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(8,10,18,.6);border:1px solid rgba(255,212,0,.35);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#m2name{margin:0;color:#ffd400;font:700 20px/1.1 Georgia,serif;letter-spacing:1px}
+#menu .m-act{margin-top:auto;align-self:flex-end;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+#menu .mode{display:flex;gap:8px}
+#menu .mode button{padding:10px 14px;font-size:13px}
+#menu .mode button.on{box-shadow:0 0 0 2px #ffd400,0 4px 0 #000}
+#online{opacity:.5}
+#play{padding:16px 46px;font-size:22px}
+#menu input{background:rgba(5,7,12,.7);color:#fff;border:1.5px solid rgba(255,212,0,.55);border-radius:8px;padding:13px 14px}
+#menu input::placeholder{color:rgba(255,255,255,.5)}
+#menu input:focus{outline:0;border-color:#ffd400;box-shadow:0 0 0 3px rgba(255,212,0,.25)}
+#menu button{background:linear-gradient(180deg,#ffe14d,#ff9d00);color:#000;border:2px solid #000;border-radius:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 0 #000;transition:transform .06s,box-shadow .06s}
+#menu button.alt{background:linear-gradient(180deg,#3a3f4b,#232730);color:#fff}
+#menu button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+#menu #st{min-height:20px;font-weight:700;text-shadow:0 1px 3px #000}
+#menu.sp{align-items:center;justify-content:center}
+#menu.sp .card{width:min(340px,90vw);height:auto;align-items:stretch;padding:26px 22px;background:rgba(8,10,18,.7);border:1px solid rgba(255,212,0,.35);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6);gap:12px}
+#menu.sp h1,#menu.sp .sub{text-align:center}
+@media (max-height:420px){#menu h1{font-size:28px}#menu .mf{margin-top:6px;padding:10px;gap:8px}#menu input{padding:10px 12px}#play{padding:12px 36px;font-size:18px}}
+</style>
 <div id="my-simple-splash"><img alt="" src="splash.jpg"><div id="spl-bar"><span class="spl-t">Загрузка</span><div class="spl-track"><i id="spl-fill"></i></div><span class="spl-p" id="spl-pct">0%</span></div></div>
 <script>(function(){var el=document.getElementById('my-simple-splash');function go(){if(!el)return;el.classList.add('hide');var e=el;el=null;setTimeout(function(){e.remove()},500)}el.addEventListener('click',go);var T=5000,t0=performance.now(),f=document.getElementById('spl-fill'),pc=document.getElementById('spl-pct');
 function tick(now){if(!el)return;var p=Math.min(1,(now-t0)/T);f.style.width=(p*100)+'%';pc.textContent=Math.round(p*100)+'%';if(p<1)requestAnimationFrame(tick);else setTimeout(go,150)}requestAnimationFrame(tick)})();</script>
 
 
 
-<title>Moscow City</title>
+<title>Moscow RP</title>
 <meta name="claude:search" content="Браузерная 3D-игра в стиле GTA: город с дорогами, домами, фонарями, машинами и пешеходами. Смена погоды: ясно, дождь, снег. Спорткары, ГАЗели и грузовики КАМАЗ на широких дорогах. Светофоры, зебры, пешеходы по сигналам. Полиция: патруль, мигалки, погоня. Вход и регистрация по имени, фамилии и паролю, сервер «Москва», магазины, инвентарь, работа курьером, джойстик, камера от 1-го, 2-го и 3-го лица, прыжок, голод, выносливость, деньги, мини-карта, смена дня и ночи.">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 
@@ -141,11 +167,18 @@ body.ph #bfire,body.ph #brel,body.ph #baim,body.ph #bhol{pointer-events:none}
 <div id="phone"></div>
 <div id="chat" hidden><div id="clog"></div><div id="crow" hidden><input id="ci" maxlength="120" placeholder="Сообщение или /команда" autocomplete="off" enterkeyhint="send"><button id="cs">➤</button><button id="cx" class="alt">✕</button></div></div>
 <div id="toast"></div>
-<div id="menu"><div class="card"><h1>MOSCOW CITY</h1><p class="sub">Сервер: Москва</p>
-<input id="fn" placeholder="Имя" maxlength="16" autocomplete="off">
-<input id="ln" placeholder="Фамилия" maxlength="16" autocomplete="off">
-<input id="pw" type="password" placeholder="Пароль (от 4 символов)">
-<button id="login">Войти</button><button id="reg" class="alt">Регистрация</button><button id="online" class="alt">Онлайн · Москва</button><div id="st"></div><div id="spwn" hidden><p class="sub" id="spt">Где появиться?</p><button id="spS">🚉 Вокзал</button><button id="spH" class="alt">🏠 Дом</button></div></div></div>
+<div id="menu"><div class="card">
+<h1>MOSCOW RP</h1><p class="sub">Сервер: Москва</p>
+<div id="m1">
+<div class="mf"><input id="fn" placeholder="Имя" maxlength="16" autocomplete="off"><input id="ln" placeholder="Фамилия" maxlength="16" autocomplete="off"></div>
+<div class="m-act"><div class="mode"><button id="modeOff" class="on" type="button">Оффлайн</button><button id="online" class="alt" type="button">Онлайн · Скоро</button></div><button id="play" type="button">ИГРАТЬ</button></div>
+</div>
+<div id="m2" hidden>
+<div class="mf"><p id="m2name"></p><p class="sub" id="m2hint"></p><input id="pw" type="password" placeholder="Пароль (от 4 символов)" autocomplete="off"></div>
+<div class="m-act"><button id="back" class="alt" type="button">Назад</button><button id="login" type="button">Войти</button><button id="reg" type="button">Создать аккаунт</button></div>
+</div>
+<div id="st"></div>
+<div id="spwn" hidden><p class="sub" id="spt">Где появиться?</p><button id="spS">🚉 Вокзал</button><button id="spH" class="alt">🏠 Дом</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* GTA SA стиль: low-poly + пиксельные текстуры (без изменения кода игры) */
@@ -239,7 +272,15 @@ const ITEMS={
  ammo2:{n:'Ящик патронов',ic:'📦',p:500,t:'am',v:100,d:'+100 шт в запас',c:'Патроны'},
  can:{n:'Канистра',ic:'🛢️',p:300,t:'fuel',v:50,d:'бензин +50%'}};
 let key='',money=5000,inv=[],sd={},getState=null,spawnSel='station';
-$('online').onclick=()=>{$('st').style.color='#ffb020';$('st').textContent='Онлайн-сервер «Москва» пока недоступен. Играйте оффлайн.'};
+$('online').onclick=()=>{$('st').style.color='#ffb020';$('st').textContent='Онлайн — скоро. Сейчас доступен только оффлайн.'};
+$('play').onclick=()=>{const f=$('fn').value.trim(),l=$('ln').value.trim(),st=$('st');st.style.color='#ff8a8a';st.textContent='';
+ if(f.length<2||l.length<2){st.textContent='Введите имя и фамилию';return}
+ const ex=!!acc.get()[(f+' '+l).toLowerCase()];$('m1').hidden=true;$('m2').hidden=false;$('m2name').textContent=f+' '+l;
+ $('login').style.display=ex?'':'none';$('reg').style.display=ex?'none':'';
+ $('m2hint').textContent=ex?'Введите пароль от аккаунта':'Аккаунта нет — придумайте пароль (от 4 символов)';$('pw').value='';$('pw').focus()};
+$('back').onclick=()=>{$('m2').hidden=true;$('m1').hidden=false;$('st').textContent=''};
+$('fn').onkeydown=$('ln').onkeydown=e=>{if(e.key==='Enter')$('play').click()};
+$('pw').onkeydown=e=>{if(e.key==='Enter')($('login').style.display==='none'?$('reg'):$('login')).click()};
 $('login').onclick=()=>auth(0);$('reg').onclick=()=>auth(1);
 function auth(reg){
  if(key)return;
@@ -247,18 +288,18 @@ function auth(reg){
  if(f.length<2||l.length<2){st.textContent='Введите имя и фамилию';return}
  if(p.length<4){st.textContent='Пароль от 4 символов';return}
  const a=acc.get(),k=(f+' '+l).toLowerCase();
- if(reg){if(a[k]){st.textContent='Такой аккаунт уже есть';return}a[k]={p:hash(p),money:5000,inv:[]};acc.set(a)}
- else{if(!a[k]){st.textContent='Аккаунт не найден. Нажмите «Регистрация»';return}if(a[k].p!==hash(p)){st.textContent='Неверный пароль';return}}
+ if(reg){if(a[k]){st.textContent='Такой аккаунт уже есть';return}const used=new Set(Object.values(a).map(v=>v&&v.id));let nid;do{nid=1000+Math.floor(Math.random()*9000)}while(used.has(nid));a[k]={p:hash(p),money:5000,inv:[],id:nid};acc.set(a)}
+ else{if(!a[k]){st.textContent='Аккаунт не найден. Нажмите «Регистрация»';return}if(a[k].p!==hash(p)){st.textContent='Неверный пароль';return}if(!a[k].id){const used=new Set(Object.values(a).map(v=>v&&v.id));let nid;do{nid=1000+Math.floor(Math.random()*9000)}while(used.has(nid));a[k].id=nid;acc.set(a)}}
  const u=acc.get()[k]||{};key=k;sd=u;
  money=typeof u.money==='number'?u.money:5000;
  inv=Array.isArray(u.inv)?u.inv.filter(i=>ITEMS[i]).slice(0,16):[];
- st.style.color='#7ee787';st.textContent=reg?'Аккаунт создан!':'Вход выполнен!';
- setTimeout(()=>chooseSpawn(f+' '+l),700)}
+ st.style.color='#7ee787';st.textContent='Ваш ID: '+u.id+'. Добро пожаловать!';
+ setTimeout(()=>chooseSpawn(f+' '+l),1500)}
 function chooseSpawn(name){
  if(sd.jail>0){boot(name);return}
  const HN={edge:'Дом на окраине',center:'ЖК «Центральный»',river:'Дом у набережной',north:'Новостройка',old:'Хрущёвка',park:'Дом у парка',lake:'Дом на озере',sun:'ЖК «Солнечный»',gold:'Золотой квартал',sky:'Башня «Небо»'},hn=HN[sd.home]||HN.edge;
- ['fn','ln','pw','login','reg','online','st'].forEach(i=>$(i).style.display='none');
- $('spwn').hidden=false;$('spwn').style.display='flex';document.querySelector('#menu .card').style.width='min(340px,90vw)';
+ $('m1').hidden=true;$('m2').hidden=true;$('st').style.display='none';
+ $('spwn').hidden=false;$('spwn').style.display='flex';$('menu').classList.add('sp');
  $('spt').textContent='Где появиться, '+name+'?';
  $('spS').className='sq';$('spH').className='sq alt';$('spS').innerHTML='<b>🚉</b>Вокзал';$('spH').innerHTML='<b>🏠</b>Дом<small>'+hn+'</small>';
  $('spS').onclick=()=>{spawnSel='station';boot(name,'station')};
